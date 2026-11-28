@@ -22,7 +22,6 @@
   position: absolute; top: -2.6rem; right: 0;
   background: none; border: 0; color: #fff; font-size: 2rem; cursor: pointer;
 }
-@media print { .media-box .play { display: none; } }
 /* Page switch button, top right of the header (CV on the portfolio, Portfolio on the CV). */
 .top { position: relative; }
 .page-button {
@@ -229,9 +228,12 @@ footer {
 .job + .job { margin-top: 1.25rem; }
 .sub-job { margin: 0.6rem 0 0 0.9rem; }
 .sub-job h4 { font-size: 0.95rem; margin: 0 0 0.2rem; }
-.sub-job h4 span { color: var(--muted); font-weight: normal; margin-left: 0.4rem; }
+.sub-job h4 span { color: var(--muted); font-weight: normal; margin-left: 0.5rem; font-size: 0.85rem; }
 
 .job .what { margin: 0 0 0.3rem; }
+
+/* Per-role tech line on the CV: quick to scan, quieter than the bullets. */
+.job .stack { margin: 0.3rem 0 0; font-size: 0.85rem; color: var(--muted); }
 
 .job ul { margin: 0; padding-left: 1.1rem; }
 
@@ -247,7 +249,7 @@ footer {
   body { padding-top: 2rem; font-size: 1rem; }
   .facts { grid-template-columns: 1fr; gap: 0; }
   .facts dd { margin-bottom: 0.6rem; }
-  h3 span { display: block; margin: 0.1rem 0 0; }
+  h3 span, .sub-job h4 span { display: block; margin: 0.1rem 0 0; }
 }
 
 /* Print: A4, black on white, whatever the screen theme. */
@@ -279,12 +281,13 @@ footer {
   .cv section { margin-top: 0.7rem; padding-top: 0.4rem; }
   .cv h2 { font-size: 10.5pt; margin-bottom: 0.3rem; }
   h3 { font-size: 9.5pt; margin-bottom: 0.1rem; }
-  h3 span { font-size: 8.5pt; }
+  h3 span, .sub-job h4 span { font-size: 8.5pt; }
   .job + .job { margin-top: 0.5rem; }
   .job li + li { margin-top: 0.05rem; }
   .cv .facts { font-size: inherit; gap: 0 1rem; }
   .job li, .job .what { break-inside: avoid; }
   .sub-job { margin-top: 0.25rem; }
+  .job .stack { margin-top: 0.1rem; font-size: 8.5pt; break-before: avoid; }
   .sub-job h4 { font-size: 9pt; margin-bottom: 0; }
-  h2, h3 { break-after: avoid; }
+  h2, h3, h4 { break-after: avoid; }
 }
